@@ -1,16 +1,13 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'IRRIGATEC | Gestão inteligente da irrigação',
-  description:
-    'Plataforma demonstrativa para monitoramento e gestão inteligente da irrigação agrícola.',
+  title: 'JF Material de Construção',
+  description: 'Materiais para construir, reformar e transformar seu projeto.',
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#101715',
+  themeColor: '#c91f26',
 }
 
 export default function RootLayout({
@@ -20,10 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="bg-background">
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
