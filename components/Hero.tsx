@@ -7,7 +7,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({
-  heroImageSrc = '/hero-bella-vista.jpg',
+  heroImageSrc = '/hero-bella-vista.png',
 }) => {
   const whatsappUrl =
     'https://wa.me/5574988060779?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20na%20Bella%20Vista%20Constru%C3%A7%C3%B5es.';
@@ -87,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({
             <img
               src={heroImageSrc}
               alt="Fachada e materiais da Bella Vista Construções em Juazeiro"
-              className="h-80 w-full object-contain bg-[#102954] sm:h-[400px] lg:h-[460px]"
+              className="h-80 w-full object-contain bg-white p-3 sm:h-[400px] lg:h-[460px]"
             />
             <div className="border-t border-white/10 bg-[#081936]/95 px-5 py-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-orange-400">

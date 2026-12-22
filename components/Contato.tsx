@@ -31,10 +31,10 @@ export const Contato: React.FC = () => {
             Atendimento e Localização
           </span>
           <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3f] sm:text-3xl lg:text-4xl">
-            Fala com a Bella Vista
+            Fale Conosco
           </h2>
           <p className="text-sm text-slate-600 sm:text-base">
-            Tira dúvidas, pede orçamento ou combina a tua entrega de forma rápida e direta.
+            Tira dúvidas, peça orçamento ou combine sua entrega de forma rápida e direta.
           </p>
         </div>
 
