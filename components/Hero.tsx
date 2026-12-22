@@ -1,97 +1,105 @@
+import React from 'react';
+import { MessageCircle, ArrowRight, Truck, ShieldCheck, MapPin } from 'lucide-react';
 
- 'use client'
+interface HeroProps {
+  /** Caminho ou URL da imagem de destaque da loja ou obra */
+  heroImageSrc?: string;
+}
 
-import { useEffect, useState } from "react";
-import { ArrowRight, MessageCircle } from "lucide-react";
-
-const slides = [
-  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=88",
-  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=88",
-  "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=88",
-];
-
-export default function Hero() {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 5500);
-    return () => window.clearInterval(timer);
-  }, []);
+export const Hero: React.FC<HeroProps> = ({
+  heroImageSrc = '/hero-bella-vista.jpg',
+}) => {
+  const whatsappUrl =
+    'https://wa.me/5574988060779?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20na%20Bella%20Vista%20Constru%C3%A7%C3%B5es.';
 
   return (
     <section
       id="inicio"
-      className="hero-showcase relative min-h-[650px] flex items-center bg-white pt-20 overflow-hidden"
+      className="relative overflow-hidden bg-gradient-to-br from-[#071630] via-[#0b1e3f] to-[#123166] text-white"
     >
-      <div className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+      {/* Detalhe decorativo subtil em laranja */}
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-orange-500/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-blue-400/10 blur-3xl" />
 
-        {/* TEXTO */}
-        <div className="space-y-7">
-          <span className="inline-block bg-yellow-100 text-red-700 font-bold px-4 py-2 rounded-full text-sm">
-            QUALIDADE E CONFIANÇA
-          </span>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-20 lg:px-8">
+        {/* Coluna Esquerda: Mensagem Principal */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/40 bg-orange-500/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-orange-300">
+            <MapPin className="h-3.5 w-3.5 text-orange-400" />
+            <span>BA 210, Tabuleiro • Juazeiro / BA</span>
+          </div>
 
-          <h1 className="text-5xl md:text-6xl font-black text-gray-900 leading-tight">
-            Construindo seus projetos com
-            <span className="text-red-600"> qualidade e confiança.</span>
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl leading-[1.15]">
+            Tudo o que a tua obra precisa,{' '}
+            <span className="text-orange-500">com confiança e entrega rápida</span>.
           </h1>
 
-          <p className="text-lg text-gray-600 max-w-lg leading-relaxed">
-            Tudo o que você precisa para construir, reformar e transformar. Conte com a gente!
+          <p className="max-w-2xl text-base text-blue-100/90 sm:text-lg leading-relaxed">
+            Na <strong className="font-semibold text-white">Bella Vista Construções</strong>{' '}
+            trabalhamos com materiais elétricos, hidráulicos, pintura, ferramentas e itens
+            essenciais do básico ao acabamento para a tua construção ou reforma.
           </p>
 
-          <div className="flex flex-wrap gap-4">
+          {/* Botões de Ação */}
+          <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
             <a
-              href="#produtos"
-              className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-4 rounded-lg transition"
-            >
-              Conheça nossos produtos
-              <ArrowRight size={20} />
-            </a>
-
-            <a
-              href="https://wa.me/?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 border-2 border-yellow-400 hover:bg-yellow-400 text-gray-800 font-bold px-6 py-4 rounded-lg transition"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:bg-orange-600"
             >
-              <MessageCircle size={20} />
-              Solicite um orçamento pelo WhatsApp
+              <MessageCircle className="h-5 w-5" />
+              <span>Pedir orçamento no WhatsApp</span>
+            </a>
+
+            <a
+              href="#catalogo"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              <span>Ver catálogo</span>
+              <ArrowRight className="h-4 w-4 text-orange-400" />
             </a>
           </div>
 
-          <div className="flex items-center gap-3 pt-4">
-            <div className="w-12 h-1 bg-yellow-400 rounded-full" />
-            <p className="text-sm text-gray-500">
-              Sua construção começa aqui.
-            </p>
+          {/* Destaques Rápidos */}
+          <div className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-2">
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+              <Truck className="h-5 w-5 shrink-0 text-orange-400" />
+              <div className="text-xs sm:text-sm">
+                <p className="font-bold text-white">Entrega rápida</p>
+                <p className="text-blue-200/80">Agilidade para não parar a obra</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-orange-400" />
+              <div className="text-xs sm:text-sm">
+                <p className="font-bold text-white">Qualidade garantida</p>
+                <p className="text-blue-200/80">Materiais fiáveis do início ao fim</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="relative hero-carousel">
-          {slides.map((slide, index) => (
-            <img key={slide} src={slide} alt={index === 0 ? "Profissional trabalhando em uma obra" : "Construção e materiais"} className={`hero-slide ${active === index ? "hero-slide-active" : ""}`} />
-          ))}
-          <div className="hero-carousel-shade" />
-          <div className="hero-carousel-caption">
-            <span>Apresentação visual</span>
-            <strong>Materiais para cada etapa da obra</strong>
-          </div>
-          <div className="hero-dots" aria-label="Selecionar imagem">
-            {slides.map((_, index) => (
-              <button key={index} type="button" className={active === index ? "active" : ""} onClick={() => setActive(index)} aria-label={`Mostrar imagem ${index + 1}`} />
-            ))}
-          </div>
-
-          <div className="absolute -bottom-5 -left-5 bg-red-600 text-white p-5 rounded-xl shadow-xl">
-            <p className="text-yellow-400 font-black text-2xl">
-              QUALIDADE
-            </p>
-            <p className="text-sm">Em cada detalhe da sua obra.</p>
+        {/* Coluna Direita: Imagem de Destaque */}
+        <div className="lg:col-span-5">
+          <div className="relative overflow-hidden rounded-2xl border-2 border-orange-500/40 bg-[#102954] shadow-2xl">
+            <img
+              src={heroImageSrc}
+              alt="Fachada e materiais da Bella Vista Construções em Juazeiro"
+              className="h-80 w-full object-contain bg-[#102954] sm:h-[400px] lg:h-[460px]"
+            />
+            <div className="border-t border-white/10 bg-[#081936]/95 px-5 py-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-orange-400">
+                Atendimento direto
+              </p>
+              <p className="mt-0.5 text-sm font-bold text-white">
+                (74) 98806-0779 • @bellavistaconstrucoes_
+              </p>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
   );
-}
+};

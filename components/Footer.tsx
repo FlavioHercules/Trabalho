@@ -1,122 +1,131 @@
+import React from 'react';
+import { MapPin, Phone, Camera, MessageCircle } from 'lucide-react';
+import type { StaticImageData } from 'next/image';
+import logoBellaVista from './assets/logo-bella-vista.png';
 
-import { MapPin, Phone, Clock, Camera, MessageCircle } from "lucide-react";
+interface FooterProps {
+  /** Caminho ou URL da imagem da logo da Bella Vista */
+  logoSrc?: string | StaticImageData;
+}
 
-export default function Footer() {
-  const whatsapp = "https://wa.me/?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
+export const Footer: React.FC<FooterProps> = ({
+  logoSrc = logoBellaVista,
+}) => {
+  const anoAtual = new Date().getFullYear();
+  const whatsappUrl =
+    'https://wa.me/5574988060779?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bella%20Vista%20Constru%C3%A7%C3%B5es.';
 
   return (
-    <footer id="contato" className="bg-red-700 text-white">
+    <footer className="bg-[#071630] text-blue-100 border-t border-orange-500/30">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          {/* Marca */}
+          <div className="md:col-span-5 space-y-4">
+            <a href="#inicio" className="inline-flex items-center gap-3">
+              <img
+                src={typeof logoSrc === 'string' ? logoSrc : logoSrc.src}
+                alt="Logo Bella Vista Materiais para Construção"
+                className="h-12 w-12 rounded-full object-cover border-2 border-orange-500"
+              />
+              <div className="flex flex-col leading-tight">
+                <span className="text-lg font-extrabold tracking-wide text-white">
+                  Bella <span className="text-orange-500">Vista</span>
+                </span>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-blue-200">
+                  Materiais para Construção
+                </span>
+              </div>
+            </a>
 
-      {/* CHAMADA DE CONTATO */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="bg-red-800 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-red-600">
-
-          <div>
-            <span className="text-yellow-400 font-bold uppercase text-sm tracking-widest">
-              Precisa de materiais?
-            </span>
-
-            <h2 className="text-3xl md:text-4xl font-black mt-3">
-              Vamos construir juntos?
-            </h2>
-
-            <p className="text-red-100 mt-3">
-              Entre em contato e solicite seu orçamento.
+            <p className="max-w-sm text-sm text-blue-200/80 leading-relaxed">
+              Materiais elétricos, hidráulicos, pintura, ferramentas e itens essenciais com
+              entrega rápida em Juazeiro/BA.
             </p>
           </div>
 
-          <a
-            href="#contato"
-            className="flex items-center gap-3 bg-yellow-400 hover:bg-yellow-500 text-red-900 font-bold px-7 py-4 rounded-xl transition whitespace-nowrap"
-          >
-            <Phone size={22} />
-            Ver informações de contato
-          </a>
-        </div>
-      </div>
+          {/* Navegação */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-orange-400">
+              Navegação
+            </h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a href="#inicio" className="transition hover:text-orange-400">
+                  Início
+                </a>
+              </li>
+              <li>
+                <a href="#beneficios" className="transition hover:text-orange-400">
+                  Diferenciais
+                </a>
+              </li>
+              <li>
+                <a href="#catalogo" className="transition hover:text-orange-400">
+                  Catálogo
+                </a>
+              </li>
+              <li>
+                <a href="#sobre" className="transition hover:text-orange-400">
+                  Sobre
+                </a>
+              </li>
+              <li>
+                <a href="#contato" className="transition hover:text-orange-400">
+                  Contato
+                </a>
+              </li>
+            </ul>
+          </div>
 
-      {/* INFORMAÇÕES */}
-      <div className="max-w-7xl mx-auto px-6 pb-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-12">
+          {/* Contactos */}
+          <div className="md:col-span-4 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-orange-400">
+              Onde Estamos
+            </h3>
+            <ul className="space-y-2.5 text-sm text-blue-200/90">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
+                <span>BA 210, Tabuleiro — Juazeiro / BA</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-orange-400" />
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-orange-400">
+                  (74) 98806-0779
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Camera className="h-4 w-4 shrink-0 text-orange-400" />
+                <a
+                  href="https://instagram.com/bellavistaconstrucoes_"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-orange-400"
+                >
+                  @bellavistaconstrucoes_
+                </a>
+              </li>
+            </ul>
 
-        {/* LOJA */}
-        <div>
-          <h3 className="text-2xl font-black text-yellow-400">
-            JF Material de Construção
-          </h3>
-
-          <p className="text-red-100 mt-4 leading-relaxed">
-            Qualidade e confiança para sua construção.
-            Conte conosco para realizar seu projeto.
-          </p>
-
-          <div className="flex gap-4 mt-6">
-            <a
-              href="#contato"
-              aria-label="Instagram da loja"
-              className="bg-red-800 p-3 rounded-lg hover:bg-yellow-400 hover:text-red-900 transition"
-            >
-              <Camera size={21} />
-            </a>
-
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp da loja"
-              className="bg-red-800 p-3 rounded-lg hover:bg-yellow-400 hover:text-red-900 transition"
-            >
-              <MessageCircle size={21} />
-            </a>
+            <div className="pt-2">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-orange-600"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Chamar no WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* NAVEGAÇÃO */}
-        <div>
-          <h3 className="font-bold text-lg mb-5">Navegação</h3>
-
-          <ul className="space-y-3 text-red-100">
-            <li><a href="#inicio" className="hover:text-yellow-400">Início</a></li>
-            <li><a href="#produtos" className="hover:text-yellow-400">Produtos</a></li>
-            <li><a href="#categorias" className="hover:text-yellow-400">Categorias</a></li>
-            <li><a href="#sobre" className="hover:text-yellow-400">Sobre nós</a></li>
-            <li><a href="#contato" className="hover:text-yellow-400">Contato</a></li>
-          </ul>
-        </div>
-
-        {/* CONTATO */}
-        <div>
-          <h3 className="font-bold text-lg mb-5">Entre em contato</h3>
-
-          <ul className="space-y-5 text-red-100">
-
-            <li className="flex items-start gap-3">
-              <MapPin className="text-yellow-400 shrink-0" />
-              <span>BA-210, 97 - Tabuleiro, Juazeiro - BA, 48906-000</span>
-            </li>
-
-            <li className="flex items-center gap-3">
-              <Phone className="text-yellow-400 shrink-0" />
-              <span>Telefone — a confirmar</span>
-            </li>
-
-            <li className="flex items-center gap-3">
-              <Clock className="text-yellow-400 shrink-0" />
-              <span>Segunda a sábado - Consulte os horários</span>
-            </li>
-
-          </ul>
-        </div>
-
-      </div>
-
-      {/* DIREITOS */}
-      <div className="border-t border-red-600">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-sm text-red-200">
-          <p>© {new Date().getFullYear()} JF Material de Construção. Todos os direitos reservados.</p>
-          <p>Desenvolvido com dedicação.</p>
+        {/* Linha Final */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-blue-300/75 sm:flex-row">
+          <p>© {anoAtual} Bella Vista Construções. Todos os direitos reservados.</p>
+          <p>Juazeiro — Bahia</p>
         </div>
       </div>
-
     </footer>
   );
-}
+};
